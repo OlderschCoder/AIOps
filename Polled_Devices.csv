@@ -1,0 +1,33 @@
+source,sysDescr,sysName,sysLocation
+10.0.0.22,InfluxDB Server,influxdb.sccc.edu,Data Center
+10.70.1.1,Network Gateway,gateway-10.70.1.1,Remote Network
+10.70.34.1,Network Gateway,gateway-10.70.34.1,Remote Network
+192.168.1.1,FortiGate Firewall,fortigate1-sccc,Security DMZ
+192.168.2.1,Network Core Gateway,core-gateway.sccc.edu,Core Infrastructure
+192.168.2.40,DHCP Relay Server,dhcp-relay.sccc.edu,Network Services
+192.168.2.70,"Cisco NX-OS(tm) Nexus9000 C93180YC-EX chassis, Software (NXOS 64-bit), Version 10.2(6), RELEASE SOFTWARE Copyright (c) 2002-2023 by Cisco Systems, Inc. Compiled 8/31/2023 12:00:00",sw-aa144-A48.sccc.edu,Hobble AA152 Nexus 9000 Box 1
+192.168.2.71,"Cisco NX-OS(tm) Nexus9000 C93180YC-EX chassis, Software (NXOS 64-bit), Version 10.2(6), RELEASE SOFTWARE Copyright (c) 2002-2023 by Cisco Systems, Inc. Compiled 8/31/2023 12:00:00",sw-aa144-A24.sccc.edu,Hobble AA152 Nexus 9000 Box 2
+192.168.2.72,"Cisco NX-OS(tm) Nexus9000 C93180YC-EX chassis, Software (NXOS 64-bit), Version 10.2(6), RELEASE SOFTWARE Copyright (c) 2002-2023 by Cisco Systems, Inc. Compiled 8/31/2023 12:00:00",sw-t122-T24.sccc.edu,Tech t122 Nexus 9000
+192.168.2.73,"Cisco NX-OS(tm) Nexus9000 C93180YC-EX chassis, Software (NXOS 64-bit), Version 10.2(6), RELEASE SOFTWARE Copyright (c) 2002-2023 by Cisco Systems, Inc. Compiled 8/31/2023 12:00:00",sw-t122-T48.sccc.edu,Tech Building E-Sports Nexus 9000
+192.168.2.171,"Aruba 6300 Cosmetology Building","SW-COS109-Aruba",Cosmo COS109
+192.168.2.175,"Aruba 6300 Student Living Center","SWA-SLC151",SLC SLC151
+192.168.2.179,"Aruba 6300 Student Living G","SWA-SLG",SLG Switch G
+192.168.2.181,"Aruba 6300 Dorm J","SWA-SLJ",Tech Dorms J Aruba
+192.168.2.182,"Aruba 6300 SLR","SWA-SLR",Tech Dorm SLR
+192.168.2.183,"Aruba 6300 SLS","SWA-SLS",Student Living SLS
+192.168.2.184,"Aruba 6300 SLT","SWA-SLT",Student Living SLT
+192.168.2.186,"Aruba 6300 Tech Building 141","swa-tb141",Tech Building TC141
+192.168.2.187,"Aruba 6300 Tech Building TD 201","swa-td201",Tech TD 201
+192.168.2.188,"Aruba 6300 Tech T103","swa-tt103",Tech T 103
+192.168.2.189,"Aruba 6300 Tech TA107","swa-ta107",Tech TA 107
+192.168.2.190,"Aruba 6300 Tech T122","swa-t122",Tech Building T122
+192.168.2.195,"Aruba 6300 Ag V201","SWA-V201",Agriculture Building
+192.168.2.196,"Aruba 6300 Boiler Room","SW-B101-Aruba",Boiler Room B101
+192.168.2.199,"Aruba 6300 HR AA105","SWA-AA105",Hobble HR AA105
+192.168.2.200,"Aruba 6300 SW 121","SWA-SU121",Student Union SW121
+192.168.2.201,"Aruba 6300 Hobble A144","SW-A144-1-aruba",Hobble A144
+192.168.2.202,"Aruba 6300 A144 Switch 2","SW-A144-2-Aruba",Hobble A144 Switch 2
+192.168.2.203,"Aruba 6300 Sharp Champion Center SCC","swa-scc",Sharp Champion Center SCC
+192.168.2.204,"Aruba 6300 Softball","SW-SoftBallPB",Softball Field
+192.168.2.205,"Aruba 6300 Maintenance M-201","SW-M201-1",Maintenance M-201
+192.168.2.212,"Aruba 6300 Student Health","sw-healthcenter",Student Health Center

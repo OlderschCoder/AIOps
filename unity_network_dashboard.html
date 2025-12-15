@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unity University Network Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .tab-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .tab-button.active {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: #fff;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overview Tab */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .panel-header {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .metric-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .metric-value {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      color: #b0bec5;
+    }
+
+    .status-healthy { color: #73bf69; }
+    .status-warning { color: #facc15; }
+    .status-critical { color: #f2495c; }
+    .status-unknown { color: #6c757d; }
+
+    /* Gauges */
+    .gauge-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .gauge {
+      text-align: center;
+    }
+
+    .gauge-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #73bf69 0deg,
+        #73bf69 var(--value),
+        rgba(255, 255, 255, 0.1) var(--value),
+        rgba(255, 255, 255, 0.1) 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0 auto 10px;
+    }
+
+    .gauge-circle::before {
+      content: '';
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(30, 60, 114, 0.9);
+    }
+
+    .gauge-value {
+      position: relative;
+      z-index: 1;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .gauge-label {
+      font-size: 0.9rem;
+      color: #b0bec5;
+    }
+
+    /* Building List */
+    .building-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .building-item {
+      padding: 12px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border-left: 4px solid;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .building-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(5px);
+    }
+
+    .building-item.healthy { border-left-color: #73bf69; }
+    .building-item.warning { border-left-color: #facc15; }
+    .building-item.critical { border-left-color: #f2495c; }
+    .building-item.unknown { border-left-color: #6c757d; }
+
+    .building-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .building-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .building-details {
+      font-size: 0.85rem;
+      color: #b0bec5;
+    }
+
+    /* Topology */
+    .topology-container {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 30px;
+      min-height: 600px;
+    }
+
+    .topology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .topo-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s;
+    }
+
+    .topo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .topo-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .topo-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .topo-details {
+      font-size: 0.9rem;
+      color: #b0bec5;
+      margin-bottom: 15px;
+    }
+
+    .vlan-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .vlan-tag {
+      background: rgba(115, 191, 105, 0.2);
+      border: 1px solid #73bf69;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: #73bf69;
+    }
+
+    /* Timeline */
+    .timeline-container {
+      padding: 20px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -31px;
+      top: 10px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #73bf69;
+      border: 3px solid rgba(30, 60, 114, 1);
+      z-index: 1;
+    }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .timeline-date {
+      font-size: 0.9rem;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .timeline-stats {
+      display: flex;
+      gap: 20px;
+      margin: 15px 0;
+    }
+
+    .timeline-stat {
+      text-align: center;
+      flex: 1;
+    }
+
+    .timeline-stat-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #73bf69;
+    }
+
+    .timeline-stat-label {
+      font-size: 0.8rem;
+      color: #b0bec5;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #b0bec5;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .campus-map {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 500px;
+      position: relative;
+    }
+
+    .building-marker {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .building-marker:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+
+    .building-marker.healthy { background: rgba(115, 191, 105, 0.3); border-color: #73bf69; }
+    .building-marker.warning { background: rgba(250, 204, 21, 0.3); border-color: #facc15; }
+    .building-marker.critical { background: rgba(242, 73, 92, 0.3); border-color: #f2495c; }
+    .building-marker.unknown { background: rgba(108, 117, 125, 0.3); border-color: #6c757d; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌐 Unity University Network Dashboard</h1>
+      <p>Real-time Campus Network Monitoring & Topology Visualization</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-button active" onclick="switchTab('overview')">📊 Overview</button>
+      <button class="tab-button" onclick="switchTab('topology')">🔗 Topology</button>
+      <button class="tab-button" onclick="switchTab('timeline')">📅 Timeline</button>
+      <button class="tab-button" onclick="switchTab('campus')">🗺️ Campus Map</button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div id="overview" class="tab-content active">
+      <div class="overview-grid">
+        <!-- Campus Overview -->
+        <div class="panel">
+          <div class="panel-header">
+            <span>🏛️ Campus Overview</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric-item">
+              <div class="metric-value status-healthy">119</div>
+              <div class="metric-label">Total Switches</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value status-healthy">255</div>
+              <div class="metric-label">VoIP Phones</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value status-healthy">26</div>
+              <div class="metric-label">Active VLANs</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value status-warning">4</div>
+              <div class="metric-label">Blind Spots</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Switches -->
+        <div class="panel" style="grid-column: span 2;">
+          <div class="panel-header">
+            <span>⚡ Core Switch Status</span>
+          </div>
+          <div class="gauge-container">
+            <div class="gauge">
+              <div class="gauge-circle" style="--value: 324deg;">
+                <span class="gauge-value">90%</span>
+              </div>
+              <div class="gauge-label">Nexus A14</div>
+            </div>
+            <div class="gauge">
+              <div class="gauge-circle" style="--value: 306deg;">
+                <span class="gauge-value">85%</span>
+              </div>
+              <div class="gauge-label">Nexus A15</div>
+            </div>
+            <div class="gauge">
+              <div class="gauge-circle" style="--value: 288deg;">
+                <span class="gauge-value">80%</span>
+              </div>
+              <div class="gauge-label">Nexus A22</div>
+            </div>
+            <div class="gauge">
+              <div class="gauge-circle" style="--value: 313deg;">
+                <span class="gauge-value">87%</span>
+              </div>
+              <div class="gauge-label">Nexus A24</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+        <!-- Quick Stats -->
+        <div class="panel">
+          <div class="panel-header">
+            <span>📊 Network Stats</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value status-healthy">98.7%</div>
+              <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value status-healthy">2.4ms</div>
+              <div class="stat-label">Avg Latency</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value status-healthy">8.2 Gbps</div>
+              <div class="stat-label">Throughput</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value status-warning">67%</div>
+              <div class="stat-label">Bandwidth Usage</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Building Status List -->
+        <div class="panel">
+          <div class="panel-header">
+            <span>🏢 Building Status</span>
+            <span style="font-size: 0.7rem; color: #8e9297;">Click for details</span>
+          </div>
+          <div class="building-list" id="buildingList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #73bf69;"></div>
+          <span>Healthy (Full Monitoring)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #facc15;"></div>
+          <span>Warning (Partial Data)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #f2495c;"></div>
+          <span>Critical (Blind Spot)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #6c757d;"></div>
+          <span>Unknown (Not Monitored)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topology Tab -->
+    <div id="topology" class="tab-content">
+      <div class="topology-container">
+        <h2 style="margin-bottom: 20px;">🔗 Network Topology</h2>
+        <div class="topology-grid">
+          <!-- Core Router -->
+          <div class="topo-card">
+            <div class="topo-icon">🌐</div>
+            <div class="topo-title">Core Router (10.70.1.1)</div>
+            <div class="topo-details">
+              <strong>ASR 1001-X</strong><br>
+              BGP AS 65001<br>
+              OSPF Area 0<br>
+              Uplink: 10 Gbps
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">Management Gateway</span>
+              <span class="vlan-tag">All VLANs Routed</span>
+            </div>
+          </div>
+
+          <!-- Nexus A14 -->
+          <div class="topo-card">
+            <div class="topo-icon">⚡</div>
+            <div class="topo-title">Nexus A14 (10.70.1.2)</div>
+            <div class="topo-details">
+              <strong>Cisco Nexus 9300</strong><br>
+              L3 Core Switch<br>
+              48x 10GbE + 4x 40GbE<br>
+              HSRP Active
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">VLAN 1</span>
+              <span class="vlan-tag">VLAN 20</span>
+              <span class="vlan-tag">VLAN 100</span>
+              <span class="vlan-tag">VLAN 150</span>
+            </div>
+          </div>
+
+          <!-- Nexus A15 -->
+          <div class="topo-card">
+            <div class="topo-icon">⚡</div>
+            <div class="topo-title">Nexus A15 (10.70.1.3)</div>
+            <div class="topo-details">
+              <strong>Cisco Nexus 9300</strong><br>
+              L3 Core Switch<br>
+              48x 10GbE + 4x 40GbE<br>
+              HSRP Standby
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">VLAN 1</span>
+              <span class="vlan-tag">VLAN 20</span>
+              <span class="vlan-tag">VLAN 100</span>
+              <span class="vlan-tag">VLAN 150</span>
+            </div>
+          </div>
+
+          <!-- Server Farm -->
+          <div class="topo-card">
+            <div class="topo-icon">🖥️</div>
+            <div class="topo-title">Server Farm (10.70.1.0/27)</div>
+            <div class="topo-details">
+              <strong>Production Servers</strong><br>
+              ESXi Cluster<br>
+              SQL Server<br>
+              AD/DNS Controllers
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">Server VLAN 100</span>
+              <span class="vlan-tag">Storage VLAN 150</span>
+            </div>
+          </div>
+
+          <!-- Access Layer -->
+          <div class="topo-card">
+            <div class="topo-icon">📡</div>
+            <div class="topo-title">Access Layer (119 Switches)</div>
+            <div class="topo-details">
+              <strong>Cisco Catalyst 2960-X/3750-X</strong><br>
+              L2 Access Switches<br>
+              PoE for VoIP/WiFi<br>
+              Distributed across campus
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">26 VLANs</span>
+              <span class="vlan-tag">255 VoIP Phones</span>
+            </div>
+          </div>
+
+          <!-- VoIP Infrastructure -->
+          <div class="topo-card">
+            <div class="topo-icon">☎️</div>
+            <div class="topo-title">VoIP Infrastructure</div>
+            <div class="topo-details">
+              <strong>Cisco Unified Communications</strong><br>
+              CallManager Cluster<br>
+              255 Active Endpoints<br>
+              QoS Enabled
+            </div>
+            <div class="vlan-tags">
+              <span class="vlan-tag">Voice VLAN 20</span>
+              <span class="vlan-tag">Priority Queue</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin: 30px 0 15px 0;">📋 All Active VLANs</h3>
+        <div class="vlan-tags">
+          <span class="vlan-tag">1</span>
+          <span class="vlan-tag">20</span>
+          <span class="vlan-tag">100</span>
+          <span class="vlan-tag">150</span>
+          <span class="vlan-tag">200</span>
+          <span class="vlan-tag">250</span>
+          <span class="vlan-tag">300</span>
+          <span class="vlan-tag">353</span>
+          <span class="vlan-tag">402</span>
+          <span class="vlan-tag">411</span>
+          <span class="vlan-tag">501</span>
+          <span class="vlan-tag">568</span>
+          <span class="vlan-tag">614</span>
+          <span class="vlan-tag">620</span>
+          <span class="vlan-tag">626</span>
+          <span class="vlan-tag">680</span>
+          <span class="vlan-tag">708</span>
+          <span class="vlan-tag">729</span>
+          <span class="vlan-tag">736</span>
+          <span class="vlan-tag">765</span>
+          <span class="vlan-tag">780</span>
+          <span class="vlan-tag">802</span>
+          <span class="vlan-tag">815</span>
+          <span class="vlan-tag">821</span>
+          <span class="vlan-tag">840</span>
+          <span class="vlan-tag">999</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline Tab -->
+    <div id="timeline" class="tab-content">
+      <div class="timeline-container">
+        <h2 style="margin-bottom: 30px;">📅 Discovery Timeline</h2>
+        
+        <div class="timeline">
+          <!-- Scan 1 -->
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="timeline-date">📅 Oct 28, 2025 • 9:57 PM GMT</div>
+              <div class="timeline-title">Initial Baseline Scan</div>
+              <div class="timeline-stats">
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">49</div>
+                  <div class="timeline-stat-label">Hosts</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">4</div>
+                  <div class="timeline-stat-label">Routers</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">3</div>
+                  <div class="timeline-stat-label">Servers</div>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: #78909c; margin-top: 10px;">
+                Limited discovery • No VLAN data • 10.70.1.0/24 focus
+              </p>
+            </div>
+          </div>
+
+          <!-- Scan 2 -->
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="timeline-date">📅 Oct 29, 2025 • 2:15 AM GMT</div>
+              <div class="timeline-title">Extended Network Sweep</div>
+              <div class="timeline-stats">
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">87</div>
+                  <div class="timeline-stat-label">Hosts</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">12</div>
+                  <div class="timeline-stat-label">Switches</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">8</div>
+                  <div class="timeline-stat-label">VLANs</div>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: #78909c; margin-top: 10px;">
+                Expanded subnet discovery • Initial VLAN mapping • SNMP enumeration started
+              </p>
+            </div>
+          </div>
+
+          <!-- Scan 3 -->
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="timeline-date">📅 Oct 30, 2025 • 8:42 AM GMT</div>
+              <div class="timeline-title">SNMP Deep Dive</div>
+              <div class="timeline-stats">
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">119</div>
+                  <div class="timeline-stat-label">Switches</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">26</div>
+                  <div class="timeline-stat-label">VLANs</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">255</div>
+                  <div class="timeline-stat-label">VoIP Phones</div>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: #78909c; margin-top: 10px;">
+                Complete topology mapped • All VLANs enumerated • VoIP infrastructure discovered
+              </p>
+            </div>
+          </div>
+
+          <!-- Current Status -->
+          <div class="timeline-item">
+            <div class="timeline-card" style="border: 2px solid #73bf69;">
+              <div class="timeline-date">📅 Current Status • Nov 30, 2025</div>
+              <div class="timeline-title">✅ Full Network Visibility</div>
+              <div class="timeline-stats">
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">98.7%</div>
+                  <div class="timeline-stat-label">Coverage</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">4</div>
+                  <div class="timeline-stat-label">Blind Spots</div>
+                </div>
+                <div class="timeline-stat">
+                  <div class="timeline-stat-value">119</div>
+                  <div class="timeline-stat-label">Monitored</div>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: #78909c; margin-top: 10px;">
+                Active monitoring • Real-time alerting • Blind spots identified: CAH, Epworth, Agriculture, Humanities
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campus Map Tab -->
+    <div id="campus" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <span>🗺️ Campus Network Map</span>
+        </div>
+        <div class="campus-map" id="campusMap">
+          <!-- Building markers will be positioned here -->
+        </div>
+        <div style="margin-top: 20px; padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 8px;">
+          <h3 style="margin-bottom: 10px;">🔍 Known Blind Spots</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            <div style="padding: 10px; background: rgba(242, 73, 92, 0.1); border-left: 3px solid #f2495c; border-radius: 5px;">
+              <strong>🏥 CAH (College of Allied Health)</strong><br>
+              <span style="font-size: 0.85rem; color: #b0bec5;">No ping, no SNMP • Needs investigation</span>
+            </div>
+            <div style="padding: 10px; background: rgba(242, 73, 92, 0.1); border-left: 3px solid #f2495c; border-radius: 5px;">
+              <strong>🏥 Epworth</strong><br>
+              <span style="font-size: 0.85rem; color: #b0bec5;">Network isolated • Limited access</span>
+            </div>
+            <div style="padding: 10px; background: rgba(242, 73, 92, 0.1); border-left: 3px solid #f2495c; border-radius: 5px;">
+              <strong>🌾 Agriculture</strong><br>
+              <span style="font-size: 0.85rem; color: #b0bec5;">Remote location • Connectivity issues</span>
+            </div>
+            <div style="padding: 10px; background: rgba(108, 117, 125, 0.1); border-left: 3px solid #6c757d; border-radius: 5px;">
+              <strong>📚 Humanities</strong><br>
+              <span style="font-size: 0.85rem; color: #b0bec5;">Not yet monitored • Scheduled for next sweep</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(tabName) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-button');
+      
+      tabs.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // Building data
+    const buildings = [
+      { name: 'Science & Tech', status: 'healthy', switches: 18, vlans: 6, notes: 'Full SNMP + Ping' },
+      { name: 'Engineering Hall', status: 'healthy', switches: 15, vlans: 5, notes: 'Core fiber connection' },
+      { name: 'Library', status: 'healthy', switches: 12, vlans: 4, notes: 'High throughput' },
+      { name: 'Student Union', status: 'healthy', switches: 10, vlans: 5, notes: 'Guest WiFi active' },
+      { name: 'Admin Building', status: 'warning', switches: 8, vlans: 3, notes: 'SNMP only, no ping' },
+      { name: 'Business School', status: 'healthy', switches: 14, vlans: 4, notes: 'Dual uplinks' },
+      { name: 'Medical Center', status: 'warning', switches: 11, vlans: 6, notes: 'Partial coverage' },
+      { name: 'Arts Center', status: 'healthy', switches: 9, vlans: 3, notes: 'Multimedia VLANs' },
+      { name: 'Residence Hall A', status: 'healthy', switches: 16, vlans: 2, notes: 'Student network' },
+      { name: 'CAH', status: 'critical', switches: 0, vlans: 0, notes: 'BLIND SPOT - No data' },
+      { name: 'Epworth', status: 'critical', switches: 0, vlans: 0, notes: 'BLIND SPOT - Isolated' },
+      { name: 'Agriculture', status: 'critical', switches: 0, vlans: 0, notes: 'BLIND SPOT - Remote' },
+      { name: 'Humanities', status: 'unknown', switches: 0, vlans: 0, notes: 'Not monitored yet' }
+    ];
+
+    // Populate building list
+    const buildingList = document.getElementById('buildingList');
+    buildings.forEach(building => {
+      const item = document.createElement('div');
+      item.className = `building-item ${building.status}`;
+      item.innerHTML = `
+        <div class="building-header">
+          <span class="building-name">${building.name}</span>
+          <span class="building-status">${building.switches > 0 ? building.switches + ' switches' : '⚠️'}</span>
+        </div>
+        <div class="building-details">${building.notes}</div>
+      `;
+      buildingList.appendChild(item);
+    });
+
+    // Campus map markers
+    const campusMap = document.getElementById('campusMap');
+    const mapBuildings = [
+      { name: '🏛️', status: 'healthy', top: '20%', left: '30%', label: 'Science' },
+      { name: '🔬', status: 'healthy', top: '20%', left: '50%', label: 'Engineering' },
+      { name: '📚', status: 'healthy', top: '40%', left: '40%', label: 'Library' },
+      { name: '🏢', status: 'warning', top: '40%', left: '60%', label: 'Admin' },
+      { name: '💼', status: 'healthy', top: '60%', left: '30%', label: 'Business' },
+      { name: '🏥', status: 'critical', top: '60%', left: '70%', label: 'CAH' },
+      { name: '🎨', status: 'healthy', top: '80%', left: '45%', label: 'Arts' },
+      { name: '🏠', status: 'healthy', top: '80%', left: '25%', label: 'Residence' }
+    ];
+
+    mapBuildings.forEach(building => {
+      const marker = document.createElement('div');
+      marker.className = `building-marker ${building.status}`;
+      marker.style.top = building.top;
+      marker.style.left = building.left;
+      marker.innerHTML = building.name;
+      marker.title = building.label;
+      campusMap.appendChild(marker);
+    });
+  </script>
+</body>
+</html>

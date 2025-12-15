@@ -31,7 +31,29 @@ services:
 
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=FJyv2E4WC_xNxF41zPvWCB4bYHEHD_lZ3R1sKv4Gfzc1HcPAMz-UQGkcMMD4-_mriZvDXNVAz-ERPcJfjBXXIA==
 
+      # Limit memory usage to prevent OOM crashes
+
+      - INFLUXD_ENGINE_PATH=/var/lib/influxdb2/engine
+
+      - INFLUXD_BOLT_PATH=/var/lib/influxdb2/influxdb.bolt
+
+      - INFLUXD_QUERY_QUEUE_SIZE=50
+
+      - INFLUXD_QUERY_INITIAL_MEMORY_BYTES=1073741824
+
+      - INFLUXD_QUERY_MEMORY_BYTES=2147483648
+
+      - INFLUXD_HTTP_WRITE_TIMEOUT=30s
+
     restart: unless-stopped
+
+    # Healthcheck removed - if needed, uncomment and adjust command
+    # healthcheck:
+    #   test: ["CMD-SHELL", "nc -z localhost 8086 || exit 1"]
+    #   interval: 15s
+    #   timeout: 5s
+    #   retries: 3
+    #   start_period: 30s
 
 
   telegraf:
@@ -42,7 +64,9 @@ services:
 
     depends_on:
 
-      - influxdb
+      influxdb:
+
+        condition: service_started
 
     # SNMP/ping work best with host networking
 
@@ -75,7 +99,6 @@ services:
     command: ["--config", "/etc/telegraf/telegraf.conf"]
 
     restart: unless-stopped
-
 
   grafana:
 

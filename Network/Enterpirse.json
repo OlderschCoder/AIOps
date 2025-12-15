@@ -1,0 +1,573 @@
+{
+  "metadata": {
+    "description": "SCCC HQ + West + Azure hybrid network topology (FortiGate-centric)",
+    "source": "ChatGPT reconstruction from FortiGate CLI output, Azure screenshots and notes in this thread",
+    "note": "Values marked 'unknown' or with comments should be filled in from live configs."
+  },
+
+  "sites": {
+    "HQ": {
+      "name": "Main Campus / Hobble Core (AA144)",
+      "core": {
+        "firewall": {
+          "vendor": "Fortinet",
+          "model": "FortiGate (Fortigate1-Sccc)",
+          "hostname": "Fortigate1-Sccc",
+          "interfaces": [
+            {
+              "name": "port3",
+              "role": "LAN/core uplink",
+              "ip": "192.168.2.1",
+              "comment": "Implied from static routes: 10.30.x/10.40.x via 192.168.2.1 port3"
+            },
+            {
+              "name": "port25",
+              "role": "WAN/ISP-1",
+              "next_hop": "207.178.111.97",
+              "routing": "BGP"
+            },
+            {
+              "name": "port9",
+              "role": "WAN/ISP-2",
+              "next_hop": "192.76.4.213",
+              "routing": "BGP"
+            },
+            {
+              "name": "Azure-SCCC2",
+              "type": "ipsec_tunnel",
+              "role": "S2S VPN to Azure",
+              "phase1": "Azure-SCCC2"
+            },
+            {
+              "name": "Azure_SCCC",
+              "type": "ipsec_tunnel",
+              "role": "legacy/secondary Azure tunnel (down in provided output)",
+              "phase1": "Azure_SCCC",
+              "status": "down_in_output"
+            },
+            {
+              "name": "West_FGT",
+              "type": "ipsec_tunnel",
+              "role": "S2S VPN to West campus FortiGate",
+              "phase1": "West_FGT"
+            }
+          ]
+        },
+        "switching_core": {
+          "building": "AA144 (Hobble Core)",
+          "platform": "Cisco Nexus stack (exact models unknown)",
+          "access_switch": "SWA-AA144-Access",
+          "vlans": [
+            {
+              "id": 315,
+              "name": "FlashPhone",
+              "role": "VOIP network for flashing phones",
+              "interface_vlan_ip": "10.30.15.1/24",
+              "ip_helper": "10.40.1.40",
+              "pim_sparse": true
+            }
+          ]
+        }
+      },
+      "dhcp": {
+        "servers": [
+          {
+            "ip": "10.40.1.40",
+            "role": "central DHCP server for multiple sites/VLANs"
+          }
+        ]
+      },
+      "dns": {
+        "servers": [
+          "10.40.1.68",
+          "10.40.1.77"
+        ]
+      },
+      "subnets": [
+        {
+          "cidr": "192.168.0.0/16",
+          "role": "campus management / legacy LAN (grouped as address object Vlan1)"
+        },
+        {
+          "cidr": "192.168.2.0/24",
+          "role": "core/management (implied from routes via 192.168.2.1)"
+        },
+        {
+          "cidr": "10.30.0.0/20",
+          "role": "VLANs 301–314 (SuperNet_VLan_301_314)"
+        },
+        {
+          "cidr": "10.30.48.0/21",
+          "role": "VLANs 348–353 (SuperNet_VLan_348_353)"
+        },
+        {
+          "cidr": "10.40.0.0/21",
+          "role": "VLANs 401–405 (SuperNet_VLAN_401_405)"
+        },
+        {
+          "cidr": "10.40.0.0/19",
+          "role": "VLANs 414–416 supernet (Supernet_VLAN_414_416)"
+        },
+        {
+          "cidr": "10.50.0.0/20",
+          "role": "VLANs 501–508 supernet"
+        },
+        {
+          "cidr": "10.80.16.0/21",
+          "role": "VLANs 816–821 supernet"
+        },
+        {
+          "cidr": "10.80.32.0/23",
+          "role": "VLANs 832–833 supernet"
+        },
+        {
+          "cidr": "10.80.40.0/22",
+          "role": "VLANs 841–842 supernet"
+        },
+        {
+          "cidr": "10.40.1.0/24",
+          "role": "server subnet (AD/DC, DNS, DHCP, etc.)"
+        },
+        {
+          "cidr": "10.30.2.0/24",
+          "role": "Azure phase2 primary on-prem subnet (Azure-SCCC2)"
+        },
+        {
+          "cidr": "172.16.250.0/24",
+          "role": "DMZ servers (LDAP, etc., vlan51 object)"
+        },
+        {
+          "cidr": "172.18.1.0/24",
+          "role": "SSL VPN pool (SSL_VPN_Range)"
+        }
+      ],
+      "azure_connected_subnets": [
+        "10.30.2.0/24",
+        "10.30.13.0/24",
+        "10.40.3.0/24",
+        "10.40.1.0/24",
+        "192.168.0.0/16",
+        "172.16.250.0/24",
+        "172.18.1.0/24",
+        "10.30.0.0/20",
+        "10.30.48.0/21",
+        "10.40.0.0/21",
+        "10.40.0.0/19",
+        "10.50.0.0/20",
+        "10.80.16.0/21",
+        "10.80.32.0/23",
+        "10.80.40.0/22",
+        "172.20.1.0/24",
+        "172.20.0.0/22",
+        "10.70.0.0/13",
+        "10.80.0.0/??",
+        "172.25.0.0/21"
+      ],
+      "buildings_overview": {
+        "note": "Derived from the colored AA144 campus map image; IP/VLAN per building is NOT readable so only high-level names are listed. Fill in from your documentation.",
+        "core_building": "AA144 Hobble Core / Academic",
+        "other_buildings": [
+          "A144 Academic",
+          "8101 Boiler Room",
+          "Dorms (SLG, SLJ, SLR, SLS, SLT groups)",
+          "Student Union",
+          "Softball / Gym",
+          "Student Health Center",
+          "Eoworth Center",
+          "COS109 Cosmetology",
+          "Humanities (HI128)",
+          "Allied Health Calvin Allied",
+          "Other labeled buildings from map (names blurred)"
+        ]
+      }
+    },
+
+    "West": {
+      "name": "West Campus",
+      "fortigate": {
+        "name": "West_FGT",
+        "role": "Edge firewall for West campus, IPsec to HQ",
+        "inside_interface": {
+          "name": "port4",
+          "ip": "172.25.0.1 or 172.25.1.1",
+          "comment": "West default gateway for wired 172.25.1.0/24; exact IP to confirm on West device."
+        },
+        "wan": {
+          "public_ip": "12.77.238.102",
+          "peer_hq_public_ip": "207.178.111.98 or 207.178.111.97",
+          "comment": "Exact mapping inferred from West_FGT tunnel; confirm on config."
+        }
+      },
+      "subnets": [
+        {
+          "cidr": "172.25.1.0/24",
+          "name": "West_Wired",
+          "role": "Wired West clients – VLANs 201–204 & 733 supernetted in HQ address object Vlan_910_915 / West_Wired"
+        },
+        {
+          "cidr": "172.25.0.0/21",
+          "name": "Vlan_910_915",
+          "role": "Supernet used in VPN phase2 + address object",
+          "comment": "Covers VLANs 910–915 and includes 172.25.1.0/24"
+        },
+        {
+          "cidr": "10.11.16.0/24",
+          "name": "West_Wireless",
+          "role": "West Wi-Fi clients (SSIDs backed by HQ DHCP 10.40.1.40)"
+        },
+        {
+          "cidr": "192.168.2.0/24",
+          "name": "Wlac LAN (example from diagram)",
+          "role": "Local west LAN feeding FortiGate (exact prefix from diagram looks like 192.168.2.x/24)"
+        }
+      ],
+      "vlans": [
+        {
+          "ids": [201, 202, 203, 204],
+          "name": "West user VLANs (wired)",
+          "subnet": "172.25.1.0/24",
+          "note": "User mentioned 'vlans are 201-204 and 733'"
+        },
+        {
+          "ids": [733],
+          "name": "West special/Server VLAN",
+          "subnet": "172.25.1.0/24 or other 172.25.x; confirm locally"
+        }
+      ],
+      "default_gateway_for_clients": "172.25.1.1 (stated by you as PC default gw)",
+      "dhcp_server": "10.40.1.40 via DHCP relay over West_FGT tunnel",
+      "connectivity": {
+        "hq_tunnel": "West_FGT ↔ HQ Fortigate1-Sccc",
+        "azure_access": "West subnets are included in SCCC_Azure and AZURE_SCCC policies via address-group West_All"
+      }
+    },
+
+    "Azure": {
+      "name": "Azure S2S / vNet",
+      "virtual_network": {
+        "cidr": "10.0.0.0/24",
+        "comment": "You stated Azure vNet is 10.0.0.0/24; FortiGate phase2 uses 10.0.0.0/25 (10.0.0.0-10.0.0.127)",
+        "subnet_to_fortigate": "10.0.0.0/25",
+        "sample_servers": [
+          "10.0.0.20",
+          "10.0.0.21",
+          "10.0.0.32"
+        ]
+      },
+      "vpn_gateway": {
+        "name": "Hybrid-VPNGateway",
+        "public_ip": "48.214.246.241",
+        "ip_configurations": [
+          "activeActive"
+        ],
+        "nat_rules": [
+          {
+            "name": "OnPrem-SNAT",
+            "mode": "EgressSnat",
+            "internal_mappings": "10.1.0.0/24",
+            "external_mappings": "172.20.1.0/26",
+            "bgp_route_translation_enabled": false
+          }
+        ]
+      },
+      "local_network_gateway_on_azure": {
+        "name": "OnPrem-LNG",
+        "on_prem_public_ip": "207.178.111.98",
+        "address_spaces": [
+          "192.168.0.0/16",
+          "10.40.1.0/24",
+          "10.30.13.0/24",
+          "10.40.3.0/24",
+          "10.30.2.0/24",
+          "172.16.250.0/24",
+          "172.18.1.0/24",
+          "10.30.0.0/20",
+          "10.30.48.0/21",
+          "10.40.0.0/21",
+          "10.40.0.0/19",
+          "10.40.0.0/?? (overlap from screenshots)",
+          "10.50.0.0/20",
+          "10.80.16.0/21",
+          "10.80.32.0/23",
+          "10.80.40.0/22",
+          "172.20.1.0/24",
+          "172.20.0.0/22",
+          "10.70.0.0/13",
+          "172.25.0.0/21"
+        ]
+      }
+    }
+  },
+
+  "vpn_tunnels": [
+    {
+      "name": "Azure-SCCC2",
+      "side": "HQ FortiGate",
+      "type": "ipsec",
+      "phase1": {
+        "name": "Azure-SCCC2",
+        "peer_public_ip": "48.214.246.241",
+        "ike_version": "v2 (inferred)",
+        "dpd": "on-demand",
+        "remarks": "Main active Azure S2S tunnel"
+      },
+      "phase2_selectors": [
+        { "name": "Azure-SCCC2-main", "src": "10.30.2.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Vlan313", "src": "10.30.13.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Vlan403", "src": "10.40.3.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Vlan401", "src": "10.40.1.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Vlan1", "src": "192.168.0.0/16", "dst": "10.0.0.0/25" },
+        { "name": "vlan51", "src": "172.16.250.0/24", "dst": "10.0.0.0/25" },
+        { "name": "SSL_VPN_Range", "src": "172.18.1.0/24", "dst": "10.0.0.0/25" },
+        { "name": "SuperNet_VLan_301_314", "src": "10.30.0.0/20", "dst": "10.0.0.0/25" },
+        { "name": "SuperNet_VLan_348_353", "src": "10.30.48.0/21", "dst": "10.0.0.0/25" },
+        { "name": "SuperNet_VLAN_401_405", "src": "10.40.0.0/21", "dst": "10.0.0.0/25" },
+        { "name": "Supernet_VLAN_414_416", "src": "10.40.0.0/19", "dst": "10.0.0.0/25" },
+        { "name": "Supernet_VLAN_501_508", "src": "10.50.0.0/20", "dst": "10.0.0.0/25" },
+        { "name": "Supernet_VLAN_816_821", "src": "10.80.16.0/21", "dst": "10.0.0.0/25" },
+        { "name": "Supernet_VLAN_832_833", "src": "10.80.32.0/23", "dst": "10.0.0.0/25" },
+        { "name": "Supernet_VLAN_841_842", "src": "10.80.40.0/22", "dst": "10.0.0.0/25" },
+        { "name": "Vlan610", "src": "172.20.1.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Vlan_610_629", "src": "172.20.0.0/22", "dst": "10.0.0.0/25" },
+        { "name": "Vlan_701_707", "src": "10.70.0.0/13", "dst": "10.0.0.0/25", "comment": "plus all the 10.70.x ranges from config (708, 714, 721-724, 726, 728-731, 732-739, 740, 749, 750, 764-766, 772-775, 780, 788-791, 801-804, 806, 809, 816-818, 820-821, 824, 826, 832-833, 835, 840-842, 845, 848, 910-915 ranges, etc.)" },
+        { "name": "Vlan_910_915", "src": "172.25.0.0/21", "dst": "10.0.0.0/25" },
+        { "name": "West_17225_to_Azure", "src": "172.25.1.0/24", "dst": "10.0.0.0/25" },
+        { "name": "Trend_Micro_Feed", "src": "2.2.2.1/32", "dst": "10.0.0.0/25" },
+        { "name": "Vlan_Staff_202", "src": "10.70.33.0/24", "dst": "10.0.0.0/25" }
+      ],
+      "routing": {
+        "hq_static_route": {
+          "destination": "10.0.0.0/25",
+          "via": "Azure-SCCC2",
+          "tunnel_peer": "48.214.246.241",
+          "distance": 10
+        }
+      }
+    },
+
+    {
+      "name": "West_FGT",
+      "side": "HQ FortiGate",
+      "type": "ipsec",
+      "phase1": {
+        "name": "West_FGT",
+        "peer_public_ip": "12.77.238.102",
+        "proposal": "aes256-sha256",
+        "dh_group": 14,
+        "auto_negotiate": true
+      },
+      "phase2_selectors": [
+        { "name": "West_FGT", "src": "10.40.1.248/32", "dst": "172.25.0.0/24" },
+        { "name": "DHCPRelay", "src": "10.40.1.40/32", "dst": "172.25.0.0/24" },
+        { "name": "ad-sc00.sccc.edu", "src": "10.40.1.82/32", "dst": "172.25.0.0/24" },
+        { "name": "ad-sc01.sccc.edu", "src": "10.40.1.83/32", "dst": "172.25.0.0/24" },
+        { "name": "ad-sc02.sccc.edu", "src": "10.40.1.80/32", "dst": "172.25.0.0/24" },
+        { "name": "ns0.sccc.edu", "src": "10.40.1.68/32", "dst": "172.25.0.0/24" },
+        { "name": "ns3.sccc.edu", "src": "10.40.1.77/32", "dst": "172.25.0.0/24" },
+        { "name": "mfs0.sccc.edu", "src": "10.40.1.91/32", "dst": "172.25.0.0/24" },
+        { "name": "prntsp2.sccc.edu", "src": "10.40.1.63/32", "dst": "172.25.0.0/24" },
+        { "name": "XMAIL16.sccc.edu", "src": "10.40.1.75/32", "dst": "172.25.0.0/24" },
+        { "name": "Aruba_Cecil", "src": "192.168.2.170/32", "dst": "172.25.0.0/24" },
+        { "name": "controller1", "src": "10.40.1.216/32", "dst": "172.25.0.0/24" },
+        { "name": "controller2", "src": "10.40.1.217/32", "dst": "172.25.0.0/24" },
+        { "name": "Frank_West", "src": "10.40.1.248/32", "dst": "172.25.0.0/24" }
+      ],
+      "routing": {
+        "hq_static_route": {
+          "destination": "172.25.0.0/24",
+          "via": "West_FGT",
+          "tunnel_peer": "12.77.238.102",
+          "distance": 10
+        }
+      }
+    }
+  ],
+
+  "routing": {
+    "hq_static_routes": [
+      {
+        "destination": "10.0.0.0/25",
+        "gateway": "Azure-SCCC2",
+        "type": "static"
+      },
+      {
+        "destination": "172.25.0.0/24",
+        "gateway": "West_FGT",
+        "type": "static"
+      },
+      {
+        "destination": "10.30.0.0/20",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.4.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.6.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.7.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.15.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.16.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.17.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.18.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.19.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.21.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.22.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.48.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.72.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      },
+      {
+        "destination": "10.30.75.0/24",
+        "gateway": "192.168.2.1",
+        "interface": "port3"
+      }
+    ],
+    "hq_bgp_peers": [
+      {
+        "peer": "207.178.111.97",
+        "via": "port25",
+        "role": "internet_upstream"
+      },
+      {
+        "peer": "192.76.4.213",
+        "via": "port9",
+        "role": "internet_upstream"
+      }
+    ]
+  },
+
+  "fortigate_objects": {
+    "addresses": [
+      { "name": "Vlan_910_915", "subnet": "172.25.0.0/21", "associated_interface": "port3" },
+      { "name": "West_Wired", "subnet": "172.25.0.0/24" },
+      { "name": "West_Wireless", "subnet": "10.11.16.0/24" },
+      { "name": "West_All", "type": "group", "members": ["West_Wired", "West_Wireless"] }
+    ],
+    "azure_address_groups": [
+      {
+        "name": "InternalAzure",
+        "comment": "Azure internal servers 10.0.0.0/25",
+        "subnets": ["10.0.0.0/25"]
+      },
+      {
+        "name": "InternalSCCC",
+        "comment": "Campus internal supernets",
+        "subnets": [
+          "192.168.0.0/16",
+          "10.30.0.0/20",
+          "10.30.48.0/21",
+          "10.40.0.0/21",
+          "10.40.0.0/19",
+          "10.50.0.0/20",
+          "10.80.16.0/21",
+          "10.80.32.0/23",
+          "10.80.40.0/22"
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "id": 229,
+        "name": "SCCC_Azure",
+        "srcintf": "port3",
+        "dstintf": "Azure-SCCC2",
+        "action": "accept",
+        "srcaddr": [
+          "InternalSCCC",
+          "Vlan302",
+          "Vlan403",
+          "Vlan313",
+          "Vlan1",
+          "SuperNet_VLAN_401_405",
+          "Supernet_VLAN_414_416",
+          "Supernet_VLAN_501_508",
+          "SCCC_Internal_Azure_Project",
+          "Vlan_910_915",
+          "West_All"
+        ],
+        "dstaddr": ["InternalAzure"],
+        "service": ["ALL"],
+        "utm_status": true,
+        "av_profile": "default",
+        "ips_sensor": "default",
+        "comments": "(Reverse of AZURE_SCCC)"
+      },
+      {
+        "id": 228,
+        "name": "AZURE_SCCC",
+        "srcintf": "Azure-SCCC2",
+        "dstintf": "port3",
+        "action": "accept",
+        "srcaddr": ["InternalAzure", "Staff_WiFi_10.70.33"],
+        "dstaddr": [
+          "InternalSCCC",
+          "Vlan302",
+          "Vlan403",
+          "Vlan313",
+          "Vlan1",
+          "SuperNet_VLAN_401_405",
+          "Supernet_VLAN_414_416",
+          "Supernet_VLAN_501_508",
+          "SCCC_Internal_Azure_Project",
+          "Vlan_910_915",
+          "West_All"
+        ],
+        "service": ["ALL"]
+      },
+      {
+        "id": 241,
+        "name": "West_All_to_Azure_All_example",
+        "note": "From your policy diagram: HQ West_All -> Azure_All (placeholder; real policy IDs 241/244/246/248 may differ)",
+        "srcintf": "port3",
+        "dstintf": "Azure-SCCC2",
+        "srcaddr": ["West_All"],
+        "dstaddr": ["InternalAzure"],
+        "service": ["ALL"]
+      }
+    ]
+  }
+}

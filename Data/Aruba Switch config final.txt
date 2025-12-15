@@ -1,0 +1,1306 @@
+=~=~=~=~=~=~=~=~=~=~=~= PuTTY log 2025.08.10 04:35:28 =~=~=~=~=~=~=~=~=~=~=~=
+
+SWA-AA144-Access# 
+SWA-AA144-Access# show running-config 
+Current configuration:
+!
+!Version ArubaOS-CX FL.10.13.0005
+!export-password: default
+hostname SWA-AA144-Access
+domain-name sccc.edu
+user admin group administrators password ciphertext AQBapbwF+W8G57zbzhUbfGOSyt62OzkET+zpi7MNjteImemiYgAAALIt5rgvN/UaIt+DZq4OoUopyaOTkHtq/pJy6CYt7q47LWoVFlEvzROIklWvWraL7fJlD125+fTjfpzfautzNYNS/GNaZxMg/IwigE5u82ryqBLw+66KsSdroIelVMC8xYDI
+ntp server 10.40.1.68
+ntp server 10.40.1.77
+ntp server pool.ntp.org minpoll 4 maxpoll 4 iburst
+ntp enable
+!
+!
+!
+!
+!
+!
+ssh server vrf default
+ssh server vrf mgmt
+vsf member 1 
+    type jl659a
+    link 1 1/1/50
+vsf member 2 
+    type jl659a
+    link 1 2/1/49
+vlan 1
+vlan 2
+    name SAN00
+vlan 10
+    name VIDEOVLAN10
+vlan 17
+    name keepaliveSvpc
+vlan 51
+    name DMZ2
+vlan 100
+    name SWKO
+vlan 150
+    name ASA-LAN-FO
+vlan 151
+    name ASA-STFUL-FO
+vlan 200
+    name SLC_students
+vlan 201
+    name SLC-Students-Aruba
+vlan 202
+    name SLC-Staff-Aruba
+vlan 203
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    name SLC-Appliance-Aruba
+vlan 204
+    name SLC-Guest-Aruba
+vlan 301
+    name VOIP-A
+vlan 302
+    name VOIP-AA
+vlan 303
+    name VOIP-S
+vlan 304
+    name VOIP-H
+vlan 305
+    name VOIP-COS
+vlan 306
+    name VOIP-V
+vlan 307
+    name VOIP-SLC
+vlan 308
+    name VOIP-SLCCDE
+vlan 309
+    name VOIP-SLCAB
+vlan 310
+    name VOIP-B
+vlan 311
+    name VOIP-M
+vlan 312
+    name VOIP-C
+vlan 313
+    name VOIP-E
+vlan 314
+    name VOIP-EA
+vlan 316
+    name VOIP-T
+vlan 317
+    name VOIP-TA
+vlan 318
+    name VOIP-TB
+vlan 319
+    name VOIP-TD
+vlan 320
+    name VOIP-TT
+vlan 321
+    name VOIP-SLCT
+vlan 322
+    name VOIP-CAH
+vlan 332
+    name TestingAndGI
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+vlan 348
+    name PSEC-Servers
+vlan 349
+    name PSEC-A-AA
+vlan 350
+    name PSEC-S-B-H-Cos-V-M
+vlan 351
+    name PSEC-SLC
+vlan 352
+    name PSEC-T-TA-TB-TD-TT
+vlan 353
+    name PSEC-C-E-EAnnex-CAH
+vlan 372
+    name DAC-Servers
+vlan 373
+    name DAC-A-AA
+vlan 375
+    name DAC-SLC
+vlan 377
+    name DAC-C-E-Eannex-CAH
+vlan 401
+    name Servers
+vlan 402
+    name Printers
+vlan 403
+    name Citrix
+vlan 404
+    name 3CXPBX-Phone
+vlan 405
+    name DigitalSignage
+vlan 408
+    name DR-site-equipment
+vlan 410
+    name ISCSI VLAN1
+vlan 411
+    name ISCSI vlan 1
+    shutdown
+vlan 412
+    name Stor2
+vlan 413
+    name Stor413
+vlan 414
+    name Nutan-IPMI
+vlan 415
+    name Nutan-VMWareVmotion
+vlan 416
+    name Nutan-VMMgmtCVMClst
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+vlan 501
+    name WIRED GUEST ACCESS
+vlan 502
+    name WLAN-APs-WCS
+vlan 504
+    name Wireless-Private
+    shutdown
+    description Wireless Private
+vlan 506
+    name WLAN-IPads
+vlan 508
+    name WLAN-Public
+vlan 564
+    name Projectors
+vlan 568
+    name HDMI
+vlan 601
+    name LAN2
+vlan 610
+    name IT-Staff
+vlan 611
+    name OSPF100-A144Core-A48
+vlan 612
+    name OSPF2
+vlan 613
+    name OSPF10-Humanities
+vlan 614
+    name OSPF10-AA144-A48
+vlan 615
+    name OSPF10-T48-A48
+vlan 616
+    name OSPF10-Epworth
+vlan 617
+    name OSPF10-TechSchool
+vlan 618
+    name OSPF10-SLC151
+vlan 619
+    name OSPF10-V201
+vlan 620
+    name OSPF10-B101
+vlan 621
+    name OSPF10-TA107
+vlan 622
+    name OSPF10-A144-1
+vlan 623
+    name OSPF10-A144-2
+vlan 624
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    name OSPF10-SharpCC
+vlan 625
+    name OSPF10-AA105
+vlan 626
+    name OSPF10-SU121
+vlan 627
+    name OSFP-COS109
+vlan 628
+    name OSPF-HealthCenter
+vlan 629
+    name OSPF-AA144-Aruba0
+vlan 660
+    name VDI-Desktops
+vlan 670
+    name P2P-AA109-AA144
+vlan 680
+    name A001
+vlan 701
+    name A144-Staff
+vlan 702
+    name A103
+vlan 703
+    name A136
+vlan 706
+    name A149
+vlan 707
+    name A166A
+vlan 708
+    name A166
+vlan 714
+    name A192
+vlan 722
+    name ArubaAP-A
+vlan 723
+    name ArubaAP-Outdoor
+vlan 726
+    name AA131
+vlan 728
+    name AA137
+vlan 729
+    name AA155
+vlan 730
+    name AA159
+vlan 731
+    name AA163
+vlan 733
+    name AA105-Staff
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+vlan 734
+    name AA101
+vlan 735
+    name AA109
+vlan 736
+    name AA112
+vlan 737
+    name AA113
+vlan 740
+    name test-vlan
+vlan 749
+    name CosmoBuilding
+vlan 750
+    name ArubaAP-COS
+vlan 764
+    name V103-AgLab
+vlan 765
+    name AgBuilding
+vlan 766
+    name ArubaAP-V
+vlan 772
+    name E117-E213-EpworthLabs
+vlan 773
+    name EpworthBuilding
+vlan 774
+    name MM-Equipment-in-E
+vlan 775
+    name ArubaAP-E
+vlan 780
+    name HealthCenter
+vlan 788
+    name H109-HumLab
+vlan 789
+    name HumanitiesBuilding
+vlan 790
+    name HumanitiesTest
+vlan 791
+    name ArubaAP-H
+vlan 801
+    name SWKTS-Data
+vlan 802
+    name TechSchoolLabs
+vlan 803
+    name TechLectureCapture
+vlan 804
+    name TechHVAC
+vlan 806
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    name ArubaAP-T
+vlan 809
+    name TA-WorkForceCenter
+vlan 814
+    name United-ISP
+vlan 815
+    name IdeaTech-ISP
+vlan 816
+    name MaintenanceBuilding
+vlan 817
+    name HVAC-Maintenance
+vlan 818
+    name Fire-Alarm-System
+vlan 819
+    name HVAC-maintenance
+vlan 820
+    name Gym-Pressbox
+vlan 821
+    name SA-building
+vlan 824
+    name SLC-Buildings
+vlan 826
+    name ArubaAP-SLC
+vlan 832
+    name SU108-Bookstore
+vlan 833
+    name StudentBuilding
+vlan 835
+    name ArubaAP-S
+vlan 840
+    name CAH-General
+vlan 841
+    name CAH-Labs
+vlan 842
+    name CAH-Sim-Record
+vlan 845
+    name ArubaAP-CAH
+vlan 848
+    name SmartCCWired
+vlan 999
+    name Gym-Video
+spanning-tree mode rpvst
+spanning-tree
+spanning-tree priority 10
+spanning-tree vlan 10,51,100,150,151,200-204,301,302,348-353,375,401,404,405,410,412,414,501,601,610,670,722,733,820,999
+spanning-tree vlan 10 priority 10
+spanning-tree vlan 51 priority 10
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+spanning-tree vlan 100 priority 10
+spanning-tree vlan 150 priority 10
+spanning-tree vlan 151 priority 10
+spanning-tree vlan 200 priority 10
+spanning-tree vlan 201 priority 10
+spanning-tree vlan 202 priority 10
+spanning-tree vlan 203 priority 10
+spanning-tree vlan 204 priority 10
+spanning-tree vlan 301 priority 10
+spanning-tree vlan 302 priority 10
+spanning-tree vlan 348 priority 10
+spanning-tree vlan 349 priority 10
+spanning-tree vlan 350 priority 10
+spanning-tree vlan 351 priority 10
+spanning-tree vlan 352 priority 10
+spanning-tree vlan 353 priority 10
+spanning-tree vlan 375 priority 10
+spanning-tree vlan 401 priority 10
+spanning-tree vlan 404 priority 10
+spanning-tree vlan 405 priority 10
+spanning-tree vlan 410 priority 10
+spanning-tree vlan 412 priority 10
+spanning-tree vlan 414 priority 10
+spanning-tree vlan 501 priority 10
+spanning-tree vlan 601 priority 10
+spanning-tree vlan 610 priority 10
+spanning-tree vlan 670 priority 10
+spanning-tree vlan 722 priority 10
+spanning-tree vlan 820 priority 10
+spanning-tree vlan 999 priority 10
+interface mgmt
+    no shutdown
+    ip dhcp
+interface lag 1
+    shutdown
+    no routing
+    vlan access 1
+    lacp mode active
+    lacp fallback-static
+interface 1/1/1
+    description a-1-1 --> 1/1/1 CAM..A-Ext-170
+    no shutdown
+    no routing
+    vlan access 353
+interface 1/1/2
+    description a-1-2 --> 1/1/2 CAM..AA-Ext-163
+    no shutdown
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    no routing
+    vlan access 353
+interface 1/1/3
+    description a-1-3 --> 1/1/3 CAM..A-Ext-168
+    no shutdown
+    no routing
+    vlan access 353
+interface 1/1/4
+    description a-1-4 --> 1/1/4 Old GigabitEthernet7/1
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 302,610
+interface 1/1/5
+    description a-1-5 --> 1/1/5 Old GigabitEthernet7/3
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 302,610
+interface 1/1/6
+    description a-1-6 --> 1/1/6~ Old GigabitEthernet7/4
+    no shutdown
+    no routing
+    vlan access 610
+interface 1/1/7
+    description a-1-8 --> 1/1/7 iDRAC Backups Server
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 301-302,404,610
+interface 1/1/8
+    description a-1-10 --> 1/1/8 TRUNK to the WorkBench Switch
+    no shutdown
+    no routing
+    vlan access 1
+interface 1/1/9
+    description a-1-12 --> 1/1/9 AA152 - Brians Office
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 301-302,404,610
+interface 1/1/10
+    description a-1-13 --> 1/1/10 AA150 -- Sandon's Office
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 301-302,404,610
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface 1/1/11
+    description a-1-18 --> 1/1/11 PH-AA144
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 301-302,404,610
+interface 1/1/12
+    description a-1-20 --> 1/1/12 Tracy Right Bottom Outlet
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 301-302,404,610
+interface 1/1/13
+    description a-1-21 --> 1/1/13 Unknown
+    no shutdown
+    no routing
+    vlan trunk native 412
+    vlan trunk allowed 412
+interface 1/1/14
+    description a-1-22 --> 1/1/14 Unknown AA
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 610
+interface 1/1/15
+    description a-1-23 --> 1/1/15 Nut-IPMI
+    no shutdown
+    no routing
+    vlan trunk native 414
+    vlan trunk allowed 414
+interface 1/1/16
+    description a-1-31 --> 1/1/16 NP-IP Patch 31
+    no shutdown
+    no routing
+    vlan trunk native 401
+    vlan trunk allowed 401
+interface 1/1/17
+    description a-1-33 --> 1/1/17 Nut-IPMI
+    no shutdown
+    no routing
+    vlan trunk native 414
+    vlan trunk allowed 414
+interface 1/1/18
+    description a-1-34 --> 1/1/18 AA148 - Cecil's phone
+    no shutdown
+    no routing
+    vlan trunk native 610
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    vlan trunk allowed 610
+interface 1/1/19
+    description a-1-35 --> 1/1/19 Unknown
+    no shutdown
+    no routing
+    vlan trunk native 375
+    vlan trunk allowed 375
+interface 1/1/20
+    description a-1-37 --> 1/1/20 Nut-IPMI
+    no shutdown
+    no routing
+    vlan trunk native 414
+    vlan trunk allowed 414
+interface 1/1/21
+    description a-1-47 --> 1/1/21 SRV-KVM
+    no shutdown
+    no routing
+    vlan trunk native 1
+    vlan trunk allowed 501
+interface 1/1/22
+    description usd480-1-1 --> 1/1/22 SW-FTD1-P1-WAN
+    no shutdown
+    no routing
+    vlan access 100
+interface 1/1/23
+    description usd480-1-2 --> 1/1/23 SW-FTD1-P2-WAN2-PIONEER
+    no shutdown
+    no routing
+    vlan access 10
+interface 1/1/24
+    description usd480-1-3 --> 1/1/24 SW-FTD1-P3-LAN
+    no shutdown
+    no routing
+    vlan access 601
+interface 1/1/25
+    description usd480-1-4 --> 1/1/25 SW-FTD1-P4-DMZ
+    no shutdown
+    no routing
+    vlan access 51
+interface 1/1/26
+    description usd480-1-5 --> 1/1/26 SW-FTD1-P5-DORM/PUBLIC
+    no shutdown
+    no routing
+    vlan access 200
+interface 1/1/27
+    description usd480-1-6 --> 1/1/27 SW-FTD1-P6-LAN2
+    no shutdown
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    no routing
+    vlan access 601
+interface 1/1/28
+    description usd480-1-7 --> 1/1/28 SVR-FMC-MANAGE
+    no shutdown
+    no routing
+    vlan access 401
+interface 1/1/29
+    description usd480-1-8 --> 1/1/29 SRV-MX1-P0-RED CONDOR
+    no shutdown
+    no routing
+    vlan access 51
+interface 1/1/30
+    description usd480-1-9 --> 1/1/30 SVR-FMC-P1
+    no shutdown
+    no routing
+    vlan access 401
+interface 1/1/31
+    description usd480-1-10 --> 1/1/31 open
+    no shutdown
+    no routing
+    vlan access 401
+interface 1/1/32
+    description usd480-1-11 --> 1/1/32 SW-FTD1-P11-LAN-FO
+    no shutdown
+    no routing
+    vlan access 150
+interface 1/1/33
+    description usd480-1-12 --> 1/1/33 SW-FTD1-P12-STFUL-FO
+    no shutdown
+    no routing
+    vlan access 151
+interface 1/1/34
+    description usd480-1-13 --> 1/1/34 SW-FTD1-P7-DORM/GUEST/StaffBYOD/Appliance
+    no shutdown
+    no routing
+    vlan trunk native 1
+    vlan trunk allowed 1,201-204
+interface 1/1/35
+    description usd480-1-14 --> 1/1/35 SW-SCCC Router 1gb
+    no shutdown
+    no routing
+    vlan trunk native 100
+    vlan trunk allowed 1,100
+interface 1/1/36
+    description usd480-1-17 --> 1/1/36 SW-FTD1-P8-AA109
+    no shutdown
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    no routing
+    vlan access 670
+interface 1/1/37
+    description SRV-Commvault Back
+    no shutdown
+    no routing
+    vlan access 401
+interface 1/1/38
+    description SRV-Commvault Back
+    no shutdown
+    no routing
+    vlan access 401
+interface 1/1/39
+    description usd480-1-23 --> 1/1/39 STOR-NMBL-Live-CTRLA-Eth1
+    no shutdown
+    no routing
+    vlan access 410
+interface 1/1/40
+    description usd480-1-24 --> 1/1/40 STOR-NMBL-Live-CTRLB-Eth1
+    no shutdown
+    no routing
+    vlan access 410
+interface 1/1/41
+    description usd480-1-31 --> 1/1/41 SIPGW-AA144
+    no shutdown
+    no routing
+    vlan access 302
+interface 1/1/42
+    description usd480-1-43 --> 1/1/42 SRV-CVS1
+    no shutdown
+    no routing
+    vlan access 352
+interface 1/1/43
+    description usd480-2-1 --> 1/1/43 SW-FTD2-P1-WAN
+    no shutdown
+    no routing
+    vlan access 100
+interface 1/1/44
+    description usd480-2-2 --> 1/1/44 SW-FTD2-P2-WAN2-PIONEER
+    no shutdown
+    no routing
+    vlan access 10
+interface 1/1/45
+    description usd480-2-3 --> 1/1/45 SW-FTD2-P3-LAN
+    no shutdown
+    no routing
+    vlan access 401
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface 1/1/46
+    description usd480-2-4 --> 1/1/46 SW-FTD2-P4-DMZ
+    no shutdown
+    no routing
+    vlan access 51
+interface 1/1/47
+    description usd480-2-5 --> 1/1/47 SW-FTD2-P5-DORM/PUBLIC
+    no shutdown
+    no routing
+    vlan access 200
+interface 1/1/48
+    description usd480-2-6 --> 1/1/48 SW-FTD2-P6-LAN2
+    no shutdown
+    no routing
+    vlan access 601
+interface 1/1/49
+    no shutdown
+    no routing
+    vlan access 1
+interface 1/1/50
+    no shutdown
+interface 1/1/51
+    description SWA-AA144-Access -> SW-AA144-A24 1/24
+    no shutdown
+    error-control base-r-fec
+    no routing
+    vlan trunk native 1
+    vlan trunk allowed all
+interface 1/1/52
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/1
+    description usd480-2-7 --> 2/1/1 SW-V201-TEMP
+    no shutdown
+    no routing
+    vlan trunk native 1
+    vlan trunk allowed all
+interface 2/1/2
+    description usd480-2-12 --> 2/1/2 SW-FTD2-P12-STFUL-FO
+    no shutdown
+    no routing
+    vlan access 151
+interface 2/1/3
+    description usd480-2-9 --> 2/1/3 SVR-FMC-P2
+    no shutdown
+    no routing
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    vlan access 401
+interface 2/1/4
+    description usd480-2-20 --> 2/1/4 SRV-Commvault Backup LACP port NIC3
+    no shutdown
+    lag 1
+interface 2/1/5
+    description usd480-2-11 --> 2/1/5 SW-FTD2-P11-LAN-FO
+    no shutdown
+    no routing
+    vlan access 150
+interface 2/1/6
+    description usd480-2-24 --> 2/1/6 STOR-NMBL-Live-CTRLB-Eth2
+    no shutdown
+    no routing
+    vlan trunk native 410
+    vlan trunk allowed 410
+interface 2/1/7
+    description usd480-2-13 --> 2/1/7 SW-FTD2-P7-DORM/GUEST/StaffBYOD/Appliance
+    no shutdown
+    no routing
+    vlan trunk native 670
+    vlan trunk allowed 201-204
+interface 2/1/8
+    description usd480-2-19 --> 2/1/8 SRV-Commvault Backup LACP port NIC4
+    no shutdown
+    lag 1
+interface 2/1/9
+    description usd480-2-17 --> 2/1/9 SW-FTD2-P8-AA109
+    no shutdown
+    no routing
+    vlan access 670
+interface 2/1/10
+    description usd480-2-23 --> 2/1/10 STOR-NMBL-Live-CTRLA-Eth2
+    no shutdown
+    no routing
+    vlan access 410
+interface 2/1/11
+    description usd480-3-2 --> 2/1/11 NP-IP Patch 02
+    no shutdown
+    no routing
+    vlan access 401
+interface 2/1/12
+    description usd480-3-4 --> 2/1/12 NP-IP Patch 04
+    no shutdown
+    no routing
+    vlan access 610
+interface 2/1/13
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    description usd480-3-11 --> 2/1/13 NP-IP Patch 11
+    no shutdown
+    no routing
+    vlan access 610
+interface 2/1/14
+    description usd480-3-13 --> 2/1/14 NP-IP Patch 13
+    no shutdown
+    no routing
+    vlan access 405
+interface 2/1/15
+    description usd480-3-14 --> 2/1/15 NP-IP Patch 14
+    no shutdown
+    no routing
+    vlan access 610
+interface 2/1/16
+    description usd480-3-19 --> 2/1/16 COMP - AA153
+    no shutdown
+    no routing
+    vlan access 610
+interface 2/1/17
+    description usd480-3-21 --> 2/1/17 CAM-AA144
+    no shutdown
+    no routing
+    vlan trunk native 348
+    vlan trunk allowed 348,350-353
+interface 2/1/18
+    description usd480-3-25 --> 2/1/18 3CXPBX-Test-Phones
+    no shutdown
+    no routing
+    vlan access 404
+interface 2/1/19
+    description usd480-3-26 --> 2/1/19 3CXPBX-Test-Phones
+    no shutdown
+    no routing
+    vlan access 404
+interface 2/1/20
+    description usd480-3-27 --> 2/1/20 3CXPBX-Test-Phones
+    no shutdown
+    no routing
+    vlan access 404
+interface 2/1/21
+    description usd480-3-33 --> 2/1/21 NP-IP Patch 33
+    no shutdown
+    no routing
+    vlan trunk native 610
+    vlan trunk allowed 302,610
+interface 2/1/22
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    description usd480-2-1 --> 2/1/22 SW-FTD2-P1-WAN
+    no shutdown
+    no routing
+    vlan access 100
+interface 2/1/23
+    description usd480-2-2 --> 2/1/23 SW-FTD2-P2-WAN2-PIONEER
+    no shutdown
+    no routing
+    vlan access 10
+interface 2/1/24
+    description usd480-2-3 --> 2/1/24 SW-FTD2-P3-LAN
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/25
+    description usd480-2-4 --> 2/1/25 SW-FTD2-P4-DMZ
+    no shutdown
+    no routing
+    vlan access 51
+interface 2/1/26
+    description usd480-2-5 --> 2/1/26 SW-FTD2-P5-DORM/PUBLIC
+    no shutdown
+    no routing
+    vlan access 200
+interface 2/1/27
+    description usd480-2-6 --> 2/1/27 SW-FTD2-P6-LAN2
+    no shutdown
+    no routing
+    vlan access 601
+interface 2/1/28
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/29
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/30
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/31
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/32
+    description usd480-2-11 --> 2/1/32 SW-FTD2-P11-LAN-FO
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    no shutdown
+    no routing
+    vlan access 150
+interface 2/1/33
+    description usd480-2-12 --> 2/1/33 SW-FTD2-P12-STFUL-FO
+    no shutdown
+    no routing
+    vlan access 151
+interface 2/1/34
+    description usd480-2-13 --> 2/1/34 SW-FTD2-P7-DORM/GUEST/StaffBYOD/Appliance
+    no shutdown
+    no routing
+    vlan trunk native 1
+    vlan trunk allowed 1,200-204
+interface 2/1/35
+    no shutdown
+    no routing
+    vlan access 1
+ interface 2/1/36
+    description usd480-2-17 --> 2/1/36 SW-FTD2-P8-AA109
+    no shutdown
+    no routing
+    vlan access 670
+interface 2/1/37
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/38
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/39
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/40
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/41
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/42
+    no shutdown
+    no routing
+    vlan access 1
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface 2/1/43
+    description FortiGate2-Port9
+    no shutdown
+    no routing
+    vlan access 814
+interface 2/1/44
+    description FortiGate1-Port9
+    no shutdown
+    no routing
+    vlan access 814
+interface 2/1/45
+    description FortiGate1-Port10
+    no shutdown
+    no routing
+    vlan access 815
+interface 2/1/46
+    description FortiGate2-Port10
+    no shutdown
+    no routing
+    vlan access 815
+interface 2/1/47
+    no shutdown
+    no routing
+    vlan access 814
+interface 2/1/48
+    no shutdown
+    no routing
+    vlan access 815
+interface 2/1/49
+    no shutdown
+interface 2/1/50
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/51
+    no shutdown
+    no routing
+    vlan access 1
+interface 2/1/52
+    no shutdown
+    no routing
+    vlan access 815
+interface vlan 1
+    ip address 192.168.2.1/16
+    ip dhcp
+        ! ip dhcp is ignored when static ip is configured
+    ip helper-address 10.40.1.40
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface vlan 301
+    description VOIP-A building
+    ip address 10.30.1.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 302
+    ip address 10.30.2.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 303
+    ip address 10.30.3.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 304
+    ip address 10.30.4.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 305
+    description VOIP in COS109
+    ip address 10.30.5.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 306
+    description VOIP in V201 & GH2
+    ip address 10.30.6.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 307
+    description VOIP in SLC151
+    ip address 10.30.7.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 308
+    description VOIP in SLCCDE
+    ip address 10.30.8.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 309
+    description VOIP in SLCAB
+    ip address 10.30.9.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 310
+    description VOIP in B101
+    ip address 10.30.10.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface vlan 311
+    description VOIP in M201
+    ip address 10.30.11.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 312
+    ip address 10.30.12.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 313
+    description VOIP in E208
+    ip address 10.30.13.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 314
+    ip address 10.30.14.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 322
+    description VOIP in CAH144
+    ip address 10.30.22.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 332
+    description VOIP for Off-campus phones
+    ip address 10.30.32.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 348
+    ip address 10.30.48.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 349
+    description Cameras in A, AA
+    ip address 10.30.49.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 350
+    description Cameras in S, B, H, Cos, V, M
+    ip address 10.30.50.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 351
+    description Cameras in SLC
+    ip address 10.30.51.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface vlan 352
+    description Cameras in T, TA, TB, TD, TT
+    ip address 10.30.52.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 353
+    description Cameras in C, E, Eannex, CAH
+    ip address 10.30.53.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 372
+    description Cameras in C, E, Eannex, CAH
+    ip address 10.30.72.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 373
+    description DAC-A-AA
+    ip address 10.30.73.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 375
+    ip address 10.30.75.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 377
+    description DAC-SLC
+    ip address 10.30.77.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 401
+    description Main Server VLAN
+    ip address 10.40.1.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 402
+    description Printer VLAA
+    ip address 10.40.2.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 403
+    description HP equipment VLAN
+    ip address 10.40.3.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 404
+    description VMotionLive
+    ip address 10.40.4.1/24
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 405
+    description Digital Signage Network
+    ip address 10.40.5.1/24
+interface vlan 410
+    description iSCSI vlan1
+    ip address 10.40.110.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 411
+    description iSCSI vlan2
+    ip address 10.40.111.1/24
+    ip helper-address 10.40.1.40
+    ip pim-sparse enable
+interface vlan 412
+    description Stor412-non routed
+interface vlan 414
+    ip address 10.40.14.1/24
+    ip helper-address 10.40.1.40
+interface vlan 415
+    ip address 10.40.15.1/24
+    ip helper-address 10.40.1.40
+interface vlan 416
+    ip address 10.40.16.1/24
+    ip helper-address 10.40.1.40
+interface vlan 501
+    ip address 10.50.1.1/24
+interface vlan 502
+    description Wireless Aps, WCS and WISM2's
+    ip address 10.50.2.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 504
+    description Wireless Private
+    ip address 10.50.4.1/24
+    ip helper-address 10.40.1.40
+interface vlan 506
+    description Wireless IPADS
+    ip address 10.50.6.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 508
+    description Wireless Public
+    ip address 10.50.8.1/21
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+    ip helper-address 192.168.1.112
+interface vlan 564
+    description Projectors
+    ip address 10.50.64.1/23
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 192.168.1.112
+interface vlan 610
+    ip address 172.20.1.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+interface vlan 614
+    ip address 172.20.2.10/30
+interface vlan 629
+    description OSPF-AA144-Aruba0
+    ip address 172.20.2.69/30
+    ip ospf 10 area 0.0.0.0
+    ip ospf network point-to-point
+interface vlan 660
+    description VDI-Desktops
+    ip address 172.20.6.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 680
+    ip address 172.20.8.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+ interface vlan 733
+    description Staff attached to the AA105 switch stack
+    ip address 10.70.33.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 816
+    ip address 10.80.16.1/24
+    ip helper-address 10.40.1.40
+interface vlan 817
+    description HVAC-Maintenance
+    ip address 10.80.17.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 818
+    description Fire alarm System.
+    ip address 10.80.18.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface vlan 820
+    description Gym-Pressbox
+    ip address 10.80.20.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 821
+    description Gym-Video
+    ip address 10.80.21.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 824
+    description SLC Dorm Office and Lab
+    ip address 10.80.24.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+interface vlan 826
+    description Aruba AP in SLC
+    ip address 10.80.26.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+interface vlan 832
+    ip address 10.80.32.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.3.15
+interface vlan 833
+    ip address 10.80.33.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.3.15
+interface vlan 840
+    description CAH General system
+    ip address 10.80.40.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.3.15
+interface vlan 841
+    description CAH Student labs
+    ip address 10.80.41.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+interface vlan 842
+    description CAH-Sim-Record
+    ip address 10.80.42.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+    ip helper-address 10.40.3.15
+
+ -- MORE --, next page: Space, next line: Enter, quit: q
+                                                               
+interface vlan 845
+    description Aruba AP in CAH Building
+    ip address 10.80.45.1/24
+    ip helper-address 10.40.1.40
+    ip helper-address 10.40.1.70
+interface vlan 999
+    description for wireless to gym-video
+ip route 0.0.0.0/0 192.168.1.1
+ip route 10.255.2.19/32 10.30.2.19
+ip dns domain-name sccc.edu
+ip dns server-address 10.40.1.77
+ip dns server-address 10.40.1.68
+!
+!
+!
+!
+!
+router ospf 10
+    redistribute connected
+    redistribute static
+    area 0.0.0.0
+router pim
+    enable
+https-server vrf default
+https-server vrf mgmt
+SWA-AA144-Access#                                     show clock 
+Sun Aug 10 08:35:43 UTC 2025
+System is configured for timezone : UTC
+SWA-AA144-Access# 
+SWA-AA144-Access# 
+SWA-AA144-Access# 
+SWA-AA144-Access# 
+SWA-AA144-Access# show v
+% Ambiguous command.
+SWA-AA144-Access# show vera sion 
+-----------------------------------------------------------------------------
+ArubaOS-CX
+(c) Copyright 2017-2023 Hewlett Packard Enterprise Development LP
+-----------------------------------------------------------------------------
+Version      : FL.10.13.0005                                                 
+Build Date   : 2023-11-10 15:26:12 UTC                                       
+Build ID     : ArubaOS-CX:FL.10.13.0005:1fa38ed04bef:202311101456            
+Build SHA    : 1fa38ed04bef1b6d1f01d4342fe12f3a2ea2a72f                      
+Hot Patches  :                                                               
+Active Image : primary                       
+
+Service OS Version : FL.01.14.0002                 
+BIOS Version       : FL.01.0007                    
+SWA-AA144-Access# show clock
+Sun Aug 10 08:35:59 UTC 2025
+System is configured for timezone : UTC
+SWA-AA144-Access# exit
