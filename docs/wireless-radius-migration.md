@@ -14,6 +14,12 @@ Use this procedure when a Windows enterprise Wi-Fi network uses Aruba controller
 2. Compare the expected RADIUS names and trusted issuing roots in the managed Wi-Fi profile with every target node. Keep server validation enabled. For EAP-TLS, separately verify the selected client certificate, its validity, and its renewal path.
 3. Pilot the intended profile on an affected managed PC. Use an isolated test SSID or server group to exercise each node independently. Record an Access-Accept on each, check that no unexpected trust prompt appears, and test pre-logon machine authentication if the deployment requires it. Use the production SSID for a final pilot before wider deployment.
 
+### When a managed PC has no saved profile
+
+Run `netsh wlan show profile name="<SSID>"` on one affected PC. If the profile is missing, Windows can ask for an enterprise username and password when the user picks the network manually. Use the affected user's domain sign-in. A new server trust prompt requires verifying the RADIUS identity before entering credentials.
+
+The [Windows PEAP pilot profile template](windows-peap-pilot.xml.in) uses the Windows logon credentials with PEAP/MSCHAPv2 and validates the RADIUS certificate. Create an XML copy for the pilot. Set both SSID names, the SSID's hexadecimal byte value, the certificate's RADIUS DNS name and the issuing root's space-separated SHA-1 thumbprint. Verify that the root is trusted on the PC. Copy the completed XML to the test PC, then run `netsh wlan add profile filename="<path-to-XML>" user=all` from an elevated terminal. Connect as the affected user and match the result to its Access Tracker entry. Test pre-logon if the profile is for a shared PC.
+
 ## Replace a subscriber's RADIUS certificate
 
 1. Record the selected node, certificate usage, leaf thumbprint, and current RADIUS service state. Confirm the primary can serve requests while the subscriber is being updated.
