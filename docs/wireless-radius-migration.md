@@ -14,6 +14,16 @@ Use this procedure when a Windows enterprise Wi-Fi network uses Aruba controller
 2. Compare the expected RADIUS names and trusted issuing roots in the managed Wi-Fi profile with every target node. Keep server validation enabled. For EAP-TLS, separately verify the selected client certificate, its validity, and its renewal path.
 3. Pilot the intended profile on an affected managed PC. Use an isolated test SSID or server group to exercise each node independently. Record an Access-Accept on each, check that no unexpected trust prompt appears, and test pre-logon machine authentication if the deployment requires it. Use the production SSID for a final pilot before wider deployment.
 
+## Replace a subscriber's RADIUS certificate
+
+1. Record the selected node, certificate usage, leaf thumbprint, and current RADIUS service state. Confirm the primary can serve requests while the subscriber is being updated.
+2. Export the subscriber's current RADIUS certificate and key as an encrypted PKCS#12 rollback package. Verify it opens and contains the expected leaf and private key. Keep the encrypted package and recovery material in approved protected storage.
+3. Verify the replacement leaf thumbprint, DNS names, issuing chain, expiration, and private key. When reusing a certificate assigned to HTTPS, verify the exact leaf independently. A certificate for the organization's base domain may omit the RADIUS names.
+4. In the Certificate Store, select the subscriber and **RADIUS/EAP Server Certificate** in the import dialog. Import the encrypted replacement and record the success event, time, and active issuer on the subscriber.
+5. Check RADIUS service status on the subscriber and the primary. Correlate a new client authentication with its processing node and SSID in Access Tracker. Record separately whether the installation succeeded and whether a client authenticated through the updated node. For a change-related failure, restore the validated rollback package to the same node and usage and repeat verification.
+
+[ClearPass 6.9 server certificate import procedure](https://arubanetworking.hpe.com/techdocs/ClearPass/6.9/PolicyManager/Content/CPPM_UserGuide/Admin/ServerCertificate_Import_Server_Certificate.htm)
+
 ## Determine when the old service can retire
 
 1. Inventory wireless, wired, VPN, and administrative RADIUS clients that reference the old nodes or virtual IP. Include accounting and Change of Authorization. Correlate recent server logs with each client owner. Controller counters sampled twice can confirm activity, but aggregate counters alone cannot attribute it to an SSID.
